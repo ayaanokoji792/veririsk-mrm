@@ -2,6 +2,8 @@
 
 A market and credit risk engine for a synthetic trading and banking book, together with the model validation that a bank would put around it. The engine is C++20, calibration and validation are Python, and the results appear in a browser dashboard and a three-page [validation memo](docs/mrm_report.pdf) written under SR 26-2, the 2026 guidance that replaced SR 11-7.
 
+**[Open the live dashboard](https://ayaanokoji792.github.io/veririsk-mrm/dashboard/)**
+
 All data is synthetic. Nothing here is a regulatory capital calculation.
 
 ## Engineering & Risk Highlights
@@ -78,9 +80,11 @@ The tracks share files and never code. The files, formulas and tie-breaking rule
 
 The contract files hold one loss histogram, for the Gaussian copula, and correlation stresses at a few points. A copula toggle and a correlation slider need more. `dashboard/tools/supplement.py` computes the missing curves from `data/v1` with the same formulas and the same random numbers. Each run or curve shares at least one number with the contract, and `dashboard/publish.py` compares all 152 shared numbers before it copies anything. Rerun it with `make supplement` if the inputs change.
 
-## Publish on GitHub Pages
+## The live page
 
-In the repository's Settings, open Pages, choose "Deploy from a branch", then the main branch and the root folder. The dashboard is then at `/dashboard/` under the site's address. `dashboard/data` is committed on purpose, because Pages serves only committed files.
+GitHub Pages serves the dashboard at [ayaanokoji792.github.io/veririsk-mrm/dashboard](https://ayaanokoji792.github.io/veririsk-mrm/dashboard/), from the root folder of the main branch. Every push to main republishes it. `dashboard/data` is committed on purpose, because Pages serves only committed files.
+
+To publish a fork, open Pages in its Settings, choose "Deploy from a branch", then the main branch and the root folder.
 
 ## Known limits
 
