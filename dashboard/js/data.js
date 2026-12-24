@@ -36,7 +36,7 @@ var Data = (function () {
       var s = document.createElement("script");
       s.src = "data/bundle.js";
       s.onload = function () { window.VERIRISK_BUNDLE ? resolve(window.VERIRISK_BUNDLE) : reject(new Error("data/bundle.js is empty")); };
-      s.onerror = function () { reject(new Error("no data: run make dashboard-golden, or make dashboard after an engine run")); };
+      s.onerror = function () { reject(new Error("no data: run make preview, or make dashboard after an engine run")); };
       document.head.appendChild(s);
     });
   }

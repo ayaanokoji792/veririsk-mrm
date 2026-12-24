@@ -1,7 +1,7 @@
 [project]
 name = "mrm"
 version = "1.0.0"
-description = "veririsk-mrm track 2: calibration, independent challenger models, validation and stress testing"
+description = "veririsk-mrm Track B: calibration, independent challenger models, validation and stress testing"
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "numpy>=2.1,<3",

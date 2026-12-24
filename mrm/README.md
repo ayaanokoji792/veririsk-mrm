@@ -1,6 +1,6 @@
 # mrm: validation, challenger models and stress tests
 
-Track 2 of veririsk-mrm. It checks the engine's numbers with programs written from `SPEC.md` alone, and measures what the reference results do not contain. Everything runs on synthetic data.
+Track B of veririsk-mrm. It checks the engine's numbers with programs written from `SPEC.md` alone, and measures what the reference results do not contain. Everything runs on synthetic data.
 
 ## Run it
 

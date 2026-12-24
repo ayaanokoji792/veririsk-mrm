@@ -34,6 +34,11 @@ Risk numbers: C++ engine run. Engine speeds: Intel(R) Xeon(R) Processor @ 2.30GH
 
 `make report` rewrites this table from the results. Only the two wall times are typed by hand, in `docs/benchmarks.json`.
 
+Two results appear elsewhere in the repository with a different value, because they are measured differently:
+
+- **Economic capital** is $66.6m in the table, the memo and the dashboard, which use the simulation. The charts in `docs/figures` use the exact Fourier method and show $66.4m.
+- **The variance cut** is 102x and 52x in the table, from 1,024 runs of 32,768 paths each. The specification and the convergence chart show 75x and 46x, the validation test's average over four path counts with 48 runs each.
+
 ## Run it
 
 | Command | What it does | Needs |
@@ -59,7 +64,7 @@ The tracks share files and never code. The files, formulas and tie-breaking rule
 | `engine/` | Track A: pricing, Greeks, VaR, backtests, credit simulation |
 | `mrm/` | Track B: calibration, statistical tests, comparison with the reference |
 | `dashboard/` | Track C: the page, its data copy, and the curves in `supplement/` |
-| `docs/` | Track C: the memo and its number generator. `contract/` is frozen |
+| `docs/` | Track C: the memo and its number generator. `figures/` holds Track B's charts and tables. `contract/` is frozen, and so is `SPEC.md` |
 
 ## Design choices worth knowing
 

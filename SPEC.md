@@ -10,11 +10,13 @@ data/v1  --->  engine (C++20)  --out/run/*.csv-->  mrm validate  --validation.js
 
 Everything is synthetic. No step calls an outside data source.
 
+**Text revision, 24 December 2026.** Section 1 (layout), the dashboard and report part of section 7, section 8 and section 11 now describe the repository as it was built. No formula, file format, tolerance or reference number changed, so this is still contract v1. Track B's check of this text found ten discrepancies, listed in `docs/figures/data/findings.json`. The wording that they quote is left as it was, so that each entry can be traced.
+
 ## Read this first: where the brief and current rules differ
 
 | Topic | In the brief | What this contract does | Why |
 | --- | --- | --- | --- |
-| Validation guidance | SR 11-7 | The report follows SR 26-2 and has an appendix that maps each section to SR 11-7 | SR 26-2 replaced SR 11-7 on 17 April 2026. Conceptual soundness, outcomes analysis and ongoing monitoring all remain, so the tests are the same |
+| Validation guidance | SR 11-7 | The report follows SR 26-2 and its last section maps each part to SR 11-7 | SR 26-2 replaced SR 11-7 on 17 April 2026. Conceptual soundness, outcomes analysis and ongoing monitoring all remain, so the tests are the same |
 | VaR, ES and IRC together | One set of measures | Computes all three and labels which rulebook each belongs to | 99% 10-day VaR and the IRC are the older Basel 2.5 measures. 97.5% ES comes from the newer framework, which replaces the IRC with a default risk charge. The US agencies finalised their version on 10 December 2026, effective 1 January 2028 |
 | ES | 97.5%, 10-day | One 10-day horizon for every factor | The newer rules add longer liquidity horizons and a stressed calibration. This is therefore an ES, not a capital number |
 | Scope of VaR | A trading and banking book | VaR, ES, backtests and P&L explain are reported for the trading book. market_risk.csv also gives both measures at 97.5% and 99% for the banking book, for information | Market risk capital covers the trading book. Economic capital covers the credit positions in both |
@@ -40,36 +42,38 @@ Everything is synthetic. No step calls an outside data source.
 ```text
 veririsk-mrm/
 ├── Makefile                       one entry point: make reproduce
+├── README.md  SPEC.md             the overview, and this contract (FROZEN, like docs/contract)
 ├── data/v1/                       FROZEN inputs
 │   ├── config.json market.json portfolio.json stress.json quotes.json generator.json
 │   └── history.csv history_null.csv rating_events.csv sector_returns.csv
 ├── docs/
 │   ├── contract/                  FROZEN: a change needs all three tracks and a version bump
-│   │   ├── SPEC.md  tolerances.json  SHA256SUMS (written by make bless)
+│   │   ├── tolerances.json  SHA256SUMS (written by the first make bless)
 │   │   ├── schemas/{market,portfolio,config,stress,quotes,validation}.schema.json
 │   │   └── golden/                reference results: 15 CSV files, vectors.json, validation.json
-│   └── report/                    track 3: validation_report.tex, sections/*.tex, make_tables.py
-├── engine/                        track 1, C++20
+│   ├── figures/                   Track B: five charts, and data/ with the tables behind them
+│   └── mrm_report.tex  make_numbers.py  benchmarks.json   Track C: the memo and its numbers
+├── engine/                        Track A, C++20, standard library only
 │   ├── CMakeLists.txt  README.md  tools/{toolcheck.sh,versions.txt}
-│   ├── third_party/               json.hpp and doctest.h, pinned copies, so the build needs no network
-│   ├── include/veririsk/{types,curves,moments,pricers,greeks,scenario,quantile,philox,normal,credit,importance,csv}.hpp
-│   ├── src/  (one .cpp per header, plus main.cpp)
-│   └── tests/{vectors,pricers,greeks,quantile,credit,threads}_test.cpp
-├── mrm/                           track 2, Python 3.12
+│   ├── include/veririsk/  src/    the library, the vector kernels and main.cpp
+│   ├── tests/{vectors,pricers,greeks,quantile,credit,threads,contract,golden}_test.cpp
+│   └── bench/  results/           the microbenchmark, and the measured CSV files
+├── mrm/                           Track B, Python 3.12
 │   ├── pyproject.toml  uv.lock  README.md
-│   ├── src/mrm/{__main__,contract,generator,calibrate,reprice,backtests,corr_stress,convergence,validate,compare}.py
+│   ├── src/mrm/{__main__,contract,generator,calibrate,philox,reprice,market,credit,analytic}.py
+│   ├── src/mrm/{backtests,corr_stress,scenarios,convergence,validate,compare,challenge,findings,figures}.py
 │   └── tests/
-├── dashboard/                     track 3: build.py, src/{index.html,app.js,style.css}, tests/
-└── out/                           generated, git-ignored: run/, calib/, dashboard/, report/, validation.json
+├── dashboard/                     Track C: index.html, css/, js/, data/, supplement/, publish.py, tools/, tests/, vendor/
+└── out/                           generated, git-ignored: run/, calib/, report/, validation.json
 ```
 
 | Track | Owns | Starts from, before the others exist | Is done when |
 | --- | --- | --- | --- |
-| 1. Engine | engine/ | data/v1, golden/vectors.json | `mrm compare` passes on every CSV it writes |
-| 2. Calibration and validation | mrm/ | data/v1, golden/*.csv in place of engine output | It reproduces data/v1 and golden/validation.json |
-| 3. Dashboard and report | dashboard/, docs/report/ | golden/*.csv and golden/validation.json | Both build from golden/ alone, and again from out/ |
+| A. Engine | engine/ | data/v1, golden/vectors.json | `mrm compare` passes on every CSV it writes |
+| B. Calibration and validation | mrm/, docs/figures/ | data/v1, golden/*.csv in place of engine output | It reproduces data/v1 and golden/validation.json |
+| C. Dashboard and report | dashboard/, docs/mrm_report.tex, docs/make_numbers.py | golden/*.csv and golden/validation.json | Both build from golden/ alone, and again from out/ |
 
-Nobody edits `docs/contract` or `data/v1` alone. Track 3 needs no numbers from the other two until the last day, because the golden files have the same names and columns as the real output.
+Nobody edits `SPEC.md`, `docs/contract` or `data/v1` alone. Track C needs no numbers from the other two until the last day, because the golden files have the same names and columns as the real output.
 
 ### Commands
 
@@ -573,20 +577,21 @@ For n = 4096, 8192, 16384 and 32768 paths and replications r = 1 to 48 (key stre
 
 ### Dashboard and report
 
-**Dashboard.** `build.py` writes one self-contained HTML file with the data inside. It makes no network request, and a content security policy blocks any. It never calculates a risk number: the what-if panel interpolates ladder.csv bilinearly and says so.
+**Dashboard.** `dashboard/index.html` is a static page with no build step, and it makes no outside request. `dashboard/publish.py` copies results into `dashboard/data` and calculates nothing. The page never simulates: it selects, adds and interpolates published numbers. Its stress sliders interpolate ladder.csv bilinearly and say so.
 
 | Panel | Reads |
 | --- | --- |
-| Summary with findings first | validation.json, market_risk.csv, credit.csv |
-| VaR and backtest, with a day picker | backtest.csv, scenarios.csv |
-| Sensitivities by position and bucket | positions.csv, buckets.csv |
-| P&L explain waterfall | explain.csv |
-| Credit loss distribution and top issuers | credit_hist.csv, credit_contrib.csv, credit.csv |
-| Stress | stress_positions.csv, class_corr_stress.csv, credit.csv |
-| Convergence | convergence.csv, benchmark.csv |
-| What-if | ladder.csv |
+| Headline numbers | validation.json, market_risk.csv, credit.csv |
+| VaR and ES by risk class | market_risk.csv, scenarios.csv |
+| Credit losses, with a copula switch | credit.csv, copula_hist.csv, copula_summary.csv, copula_uplift.csv, fourier_vs_simulation.csv |
+| Name concentration | credit_contrib.csv, copula_contrib.csv, portfolio.json |
+| Stress sliders and the two scenarios | ladder.csv, class_corr_grid.csv, credit_corr_grid.csv, stress_positions.csv, class_corr_stress.csv, credit.csv |
+| Backtest and traffic light | backtest.csv |
+| Validation register | validation.json |
 
-**Report.** `make_tables.py` turns results into LaTeX macros and tables. The text cites numbers only through those macros, for example `\vr{BTM-02}{value}`, and an undefined id stops the build. No number is typed by hand, so the report cannot disagree with the run. Its sections are: purpose, use and materiality; model inventory; conceptual soundness; outcomes analysis; ongoing monitoring; limitations and findings; governance and effective challenge; and the SR 11-7 crosswalk. It is a demonstration on synthetic data and says so on its first page.
+Three sources feed it. The contract files come from the run. copula_uplift.csv and fourier_vs_simulation.csv come from Track B, in `docs/figures/data`. The other copula files and the two grids come from `dashboard/tools/supplement.py`, and `publish.py` stops if one of them misses a contract number that it shares. Sensitivities, P&L explain and convergence have no panel of their own: their tests are in the validation register.
+
+**Report.** `docs/make_numbers.py` writes the results into `docs/mrm_report.tex` as a block of LaTeX macros, and into the table in README.md. The text cites its results through those macros, so they cannot drift from the run. Only the two wall times in the README table are typed by hand, in `docs/benchmarks.json`. The memo's sections are: purpose, scope and materiality; conceptual soundness; outcomes analysis and independent challengers; limitations and concentration findings; ongoing monitoring; open findings and actions; and governance with the crosswalk to SR 11-7. It is a demonstration on synthetic data and says so on every page.
 
 ## 8. Makefile
 
@@ -598,7 +603,7 @@ For n = 4096, 8192, 16384 and 32768 paths and replications r = 1 to 48 (key stre
 4. `calibrate`, `run`: calibration, and the eight engine commands and `corr-stress`, each with its own stamp file.
 5. `golden`: compare every CSV with the reference results.
 6. `validate`, `dashboard`, `report`.
-7. `hashes`: SHA-256 of the results, promised only on the pinned toolchain.
+7. `hashes`: SHA-256 of the results, promised only on the pinned toolchain. It compares nothing until `make bless` has been run once.
 
 ```makefile
 reproduce: toolcheck contract data engine calibrate run golden validate dashboard report hashes
@@ -666,10 +671,10 @@ A throwaway Python model of sections 2 to 7 produced the reference results and t
 - **A second credit program:** a separate throwaway C++ program, written from this text, reproduced the prices of all 48 bonds and CDS to 2e-15 and the base EC and IRC results, naive and importance sampled, to better than 1e-11 relative. It also exposed the solver problem described in section 5, which the text now rules out.
 - **Makefile:** the dependency graph ran end to end with stand-in tools.
 
-**Not checked**
+**Not checked when this contract was frozen, and what has happened since**
 
-- **The other golden numbers come from one model.** That covers VaR, backtests, P&L explain, stress and convergence. Their parts were tested separately, but no second program has reproduced them. If the engine disagrees with one, suspect both.
-- **No part of the repository's code has been written**, so its build flags, run time and PDF are untested.
+- **The other golden numbers came from one model.** That covers VaR, backtests, P&L explain, stress and convergence. Since then the C++ engine has reproduced its 14 files within tolerance, and Track B's Python rebuild all 15 (`engine/README.md`, `docs/figures/data/replication.json`). All of them still follow this one text, so an error in it would appear in each.
+- **No part of the repository's code had been written.** It now exists and passes its own tests. The measured run time is in `docs/benchmarks.json`.
 - **The US final rule** was read about in summaries, not in the rule text. Check that text before quoting it in the report.
 
 ## Sources
