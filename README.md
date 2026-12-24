@@ -1,6 +1,6 @@
 # veririsk-mrm
 
-A market and credit risk engine for a synthetic trading and banking book, together with the model validation that a bank would put around it. The engine is C++20, calibration and validation are Python, and the results appear in a browser dashboard and a three-page validation memo written under SR 26-2, the 2026 guidance that replaced SR 11-7.
+A market and credit risk engine for a synthetic trading and banking book, together with the model validation that a bank would put around it. The engine is C++20, calibration and validation are Python, and the results appear in a browser dashboard and a three-page [validation memo](docs/mrm_report.pdf) written under SR 26-2, the 2026 guidance that replaced SR 11-7.
 
 All data is synthetic. Nothing here is a regulatory capital calculation.
 
@@ -32,7 +32,7 @@ All data is synthetic. Nothing here is a regulatory capital calculation.
 Risk numbers: C++ engine run. Engine speeds: Intel(R) Xeon(R) Processor @ 2.30GHz, 4 threads, a shared virtual machine whose speed varied by up to 40%.
 <!-- END GENERATED TABLE -->
 
-`make report` rewrites this table from the results. Only the two wall times are typed by hand, in `docs/benchmarks.json`.
+`make report` rewrites this table from the results and compiles the memo to `out/report/mrm_report.pdf`. Copy that file over `docs/mrm_report.pdf` if the results change. Only the two wall times are typed by hand, in `docs/benchmarks.json`.
 
 Two results appear elsewhere in the repository with a different value, because they are measured differently:
 
@@ -64,7 +64,7 @@ The tracks share files and never code. The files, formulas and tie-breaking rule
 | `engine/` | Track A: pricing, Greeks, VaR, backtests, credit simulation |
 | `mrm/` | Track B: calibration, statistical tests, comparison with the reference |
 | `dashboard/` | Track C: the page, its data copy, and the curves in `supplement/` |
-| `docs/` | Track C: the memo and its number generator. `figures/` holds Track B's charts and tables. `contract/` is frozen, and so is `SPEC.md` |
+| `docs/` | Track C: the memo (`mrm_report.tex`, and a compiled `mrm_report.pdf`) and its number generator. `figures/` holds Track B's charts and tables. `contract/` is frozen, and so is `SPEC.md` |
 
 ## Design choices worth knowing
 

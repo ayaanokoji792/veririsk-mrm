@@ -52,7 +52,7 @@ veririsk-mrm/
 │   │   ├── schemas/{market,portfolio,config,stress,quotes,validation}.schema.json
 │   │   └── golden/                reference results: 15 CSV files, vectors.json, validation.json
 │   ├── figures/                   Track B: five charts, and data/ with the tables behind them
-│   └── mrm_report.tex  make_numbers.py  benchmarks.json   Track C: the memo and its numbers
+│   └── mrm_report.{tex,pdf}  make_numbers.py  benchmarks.json   Track C: the memo and its numbers
 ├── engine/                        Track A, C++20, standard library only
 │   ├── CMakeLists.txt  README.md  tools/{toolcheck.sh,versions.txt}
 │   ├── include/veririsk/  src/    the library, the vector kernels and main.cpp
