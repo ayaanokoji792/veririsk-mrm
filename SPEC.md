@@ -42,7 +42,8 @@ Everything is synthetic. No step calls an outside data source.
 ```text
 veririsk-mrm/
 ├── Makefile                       one entry point: make reproduce
-├── README.md  SPEC.md             the overview, and this contract (FROZEN, like docs/contract)
+├── README.md  LICENSE            the overview, and the MIT license
+├── SPEC.md                        this contract (FROZEN, like docs/contract)
 ├── data/v1/                       FROZEN inputs
 │   ├── config.json market.json portfolio.json stress.json quotes.json generator.json
 │   └── history.csv history_null.csv rating_events.csv sector_returns.csv

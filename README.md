@@ -89,3 +89,7 @@ To publish a fork, open Pages in its Settings, choose "Deploy from a branch", th
 ## Known limits
 
 The memo lists them in full. The main ones: plain historical simulation reacts late to volatility jumps, two names dominate the capital tail, the copula's tail weight is assumed and not estimated, and nobody outside the project has reviewed the specification that all three programs follow.
+
+## License
+
+[MIT](LICENSE). The dashboard includes Chart.js, also under the MIT license, with its notice in `dashboard/vendor/chart-LICENSE.md`.
