@@ -422,10 +422,10 @@ void credit_paths(const CreditProgram& m, const CreditRun& run, std::uint64_t be
     const Tilt tilt{p, q, m0, grow};
     const int plain_below = static_cast<int>(run.defensive * 4096.0);
 
-    for (long i = 0; i < count; ++i) {
-        const unsigned long path = begin + static_cast<unsigned long>(i);
+    for (std::int64_t i = 0; i < count; ++i) {
+        const std::uint64_t path = begin + static_cast<std::uint64_t>(i);
         const bool mirrored = run.antithetic && (path & 1) != 0;
-        const unsigned long draw = run.antithetic ? path >> 1 : path;
+        const std::uint64_t draw = run.antithetic ? path >> 1 : path;
         const bool shifted = is && static_cast<int>(path & 4095) >= plain_below;
 
         double mu_z = 0.0, psi_step[kMaxSteps][8], z_mean[8] = {};
