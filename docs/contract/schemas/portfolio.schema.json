@@ -1,0 +1,315 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "veririsk.portfolio/1",
+ "title": "veririsk.portfolio/1",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "portfolio_id",
+  "issuers",
+  "positions"
+ ],
+ "properties": {
+  "schema": {
+   "const": "veririsk.portfolio/1"
+  },
+  "portfolio_id": {
+   "type": "string"
+  },
+  "issuers": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "rating",
+     "sector",
+     "rho",
+     "spread_mult"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^ISS\\d{2}$"
+     },
+     "rating": {
+      "enum": [
+       "AAA",
+       "AA",
+       "A",
+       "BBB",
+       "BB",
+       "B",
+       "CCC",
+       "D"
+      ]
+     },
+     "sector": {
+      "enum": [
+       "FIN",
+       "ENE",
+       "TEC",
+       "HLT",
+       "IND",
+       "CON"
+      ]
+     },
+     "rho": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 1
+     },
+     "spread_mult": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    }
+   }
+  },
+  "positions": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "oneOf": [
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "type",
+       "book",
+       "issuer",
+       "notional",
+       "coupon",
+       "freq",
+       "maturity",
+       "recovery",
+       "basis_bp"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^BND\\d{3}$"
+       },
+       "type": {
+        "const": "BOND"
+       },
+       "book": {
+        "enum": [
+         "trading",
+         "banking"
+        ]
+       },
+       "issuer": {
+        "type": "string",
+        "pattern": "^ISS\\d{2}$"
+       },
+       "notional": {
+        "type": "number",
+        "not": {
+         "const": 0
+        }
+       },
+       "coupon": {
+        "type": "number",
+        "minimum": 0
+       },
+       "freq": {
+        "enum": [
+         1,
+         2,
+         4
+        ]
+       },
+       "maturity": {
+        "type": "string",
+        "format": "date",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       "recovery": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "exclusiveMaximum": 1
+       },
+       "basis_bp": {
+        "type": "number"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "type",
+       "book",
+       "notional",
+       "fixed_rate",
+       "freq",
+       "start",
+       "maturity",
+       "float_accrued"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^IRS\\d{3}$"
+       },
+       "type": {
+        "const": "IRS"
+       },
+       "book": {
+        "enum": [
+         "trading",
+         "banking"
+        ]
+       },
+       "notional": {
+        "type": "number",
+        "not": {
+         "const": 0
+        }
+       },
+       "fixed_rate": {
+        "type": "number"
+       },
+       "freq": {
+        "enum": [
+         1,
+         2,
+         4
+        ]
+       },
+       "start": {
+        "type": "string",
+        "format": "date",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       "maturity": {
+        "type": "string",
+        "format": "date",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       "float_accrued": {
+        "type": "number",
+        "minimum": 1
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "type",
+       "book",
+       "underlying",
+       "cp",
+       "strike",
+       "expiry",
+       "quantity"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^OPT\\d{3}$"
+       },
+       "type": {
+        "const": "EQOPT"
+       },
+       "book": {
+        "enum": [
+         "trading",
+         "banking"
+        ]
+       },
+       "underlying": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+       },
+       "cp": {
+        "enum": [
+         "C",
+         "P"
+        ]
+       },
+       "strike": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "expiry": {
+        "type": "string",
+        "format": "date",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       "quantity": {
+        "type": "number",
+        "not": {
+         "const": 0
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "type",
+       "book",
+       "issuer",
+       "notional",
+       "coupon",
+       "maturity",
+       "recovery"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^CDS\\d{3}$"
+       },
+       "type": {
+        "const": "CDS"
+       },
+       "book": {
+        "enum": [
+         "trading",
+         "banking"
+        ]
+       },
+       "issuer": {
+        "type": "string",
+        "pattern": "^ISS\\d{2}$"
+       },
+       "notional": {
+        "type": "number",
+        "not": {
+         "const": 0
+        }
+       },
+       "coupon": {
+        "enum": [
+         0.01,
+         0.05
+        ]
+       },
+       "maturity": {
+        "type": "string",
+        "format": "date",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       "recovery": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "exclusiveMaximum": 1
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

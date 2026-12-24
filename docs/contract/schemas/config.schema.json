@@ -1,0 +1,314 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "veririsk.config/1",
+ "title": "veririsk.config/1",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "run_id",
+  "seed",
+  "market_risk",
+  "greeks",
+  "backtest",
+  "credit",
+  "convergence",
+  "ladder"
+ ],
+ "properties": {
+  "schema": {
+   "const": "veririsk.config/1"
+  },
+  "run_id": {
+   "type": "string",
+   "pattern": "^[a-z0-9_-]+$"
+  },
+  "seed": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 9007199254740991
+  },
+  "market_risk": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "window",
+    "horizons_days",
+    "var_alpha_bp",
+    "es_alpha_bp",
+    "capital_book"
+   ],
+   "properties": {
+    "window": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "horizons_days": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "minItems": 1
+    },
+    "var_alpha_bp": {
+     "type": "integer",
+     "minimum": 5000,
+     "maximum": 9999
+    },
+    "es_alpha_bp": {
+     "type": "integer",
+     "minimum": 5000,
+     "maximum": 9999
+    },
+    "capital_book": {
+     "enum": [
+      "trading",
+      "banking"
+     ]
+    }
+   }
+  },
+  "greeks": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "spot_rel",
+    "vol_abs",
+    "rate_abs",
+    "spread_abs",
+    "convexity_abs"
+   ],
+   "properties": {
+    "spot_rel": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "vol_abs": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "rate_abs": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "spread_abs": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "convexity_abs": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    }
+   }
+  },
+  "backtest": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "days",
+    "zone_days",
+    "explain_days",
+    "cc_simulations"
+   ],
+   "properties": {
+    "days": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "zone_days": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "explain_days": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "cc_simulations": {
+     "type": "integer",
+     "minimum": 1
+    }
+   }
+  },
+  "credit": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "alpha_bp",
+    "sigma_r",
+    "rho_r",
+    "defensive",
+    "n_naive",
+    "n_is",
+    "n_pilot",
+    "ec",
+    "irc"
+   ],
+   "properties": {
+    "alpha_bp": {
+     "type": "integer",
+     "minimum": 5000,
+     "maximum": 9999
+    },
+    "sigma_r": {
+     "type": "number",
+     "minimum": 0
+    },
+    "rho_r": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "defensive": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 1
+    },
+    "n_naive": {
+     "type": "integer",
+     "minimum": 4096,
+     "multipleOf": 4096
+    },
+    "n_is": {
+     "type": "integer",
+     "minimum": 4096,
+     "multipleOf": 4096
+    },
+    "n_pilot": {
+     "type": "integer",
+     "minimum": 4096,
+     "multipleOf": 4096
+    },
+    "ec": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "steps",
+      "matrix",
+      "books"
+     ],
+     "properties": {
+      "steps": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "matrix": {
+       "enum": [
+        "p_1y",
+        "p_3m"
+       ]
+      },
+      "books": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "trading",
+         "banking"
+        ]
+       },
+       "minItems": 1,
+       "maxItems": 2,
+       "uniqueItems": true
+      }
+     }
+    },
+    "irc": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "steps",
+      "matrix",
+      "books"
+     ],
+     "properties": {
+      "steps": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "matrix": {
+       "enum": [
+        "p_1y",
+        "p_3m"
+       ]
+      },
+      "books": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "trading",
+         "banking"
+        ]
+       },
+       "minItems": 1,
+       "maxItems": 2,
+       "uniqueItems": true
+      }
+     }
+    }
+   }
+  },
+  "convergence": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "n",
+    "replications"
+   ],
+   "properties": {
+    "n": {
+     "type": "array",
+     "minItems": 3,
+     "items": {
+      "type": "integer",
+      "minimum": 4096,
+      "multipleOf": 4096
+     }
+    },
+    "replications": {
+     "type": "integer",
+     "minimum": 2
+    }
+   }
+  },
+  "ladder": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "spot_pct",
+    "vol_mult",
+    "rate_bp",
+    "spread_mult"
+   ],
+   "properties": {
+    "spot_pct": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 2
+    },
+    "vol_mult": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 2
+    },
+    "rate_bp": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 2
+    },
+    "spread_mult": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 2
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,972 @@
+{
+ "schema": "veririsk.portfolio/1",
+ "portfolio_id": "desk-v1",
+ "issuers": [
+  {
+   "id": "ISS01",
+   "rating": "AAA",
+   "sector": "FIN",
+   "rho": 0.2394,
+   "spread_mult": 1.07
+  },
+  {
+   "id": "ISS02",
+   "rating": "AAA",
+   "sector": "CON",
+   "rho": 0.2394,
+   "spread_mult": 1.16
+  },
+  {
+   "id": "ISS03",
+   "rating": "AAA",
+   "sector": "IND",
+   "rho": 0.2394,
+   "spread_mult": 1.12
+  },
+  {
+   "id": "ISS04",
+   "rating": "AA",
+   "sector": "HLT",
+   "rho": 0.2387,
+   "spread_mult": 0.93
+  },
+  {
+   "id": "ISS05",
+   "rating": "AA",
+   "sector": "TEC",
+   "rho": 0.2387,
+   "spread_mult": 0.96
+  },
+  {
+   "id": "ISS06",
+   "rating": "AA",
+   "sector": "ENE",
+   "rho": 0.2387,
+   "spread_mult": 1.16
+  },
+  {
+   "id": "ISS07",
+   "rating": "AA",
+   "sector": "ENE",
+   "rho": 0.2387,
+   "spread_mult": 0.85
+  },
+  {
+   "id": "ISS08",
+   "rating": "A",
+   "sector": "FIN",
+   "rho": 0.2361,
+   "spread_mult": 1.14
+  },
+  {
+   "id": "ISS09",
+   "rating": "A",
+   "sector": "CON",
+   "rho": 0.2361,
+   "spread_mult": 1.13
+  },
+  {
+   "id": "ISS10",
+   "rating": "A",
+   "sector": "IND",
+   "rho": 0.2361,
+   "spread_mult": 1.01
+  },
+  {
+   "id": "ISS11",
+   "rating": "A",
+   "sector": "HLT",
+   "rho": 0.2361,
+   "spread_mult": 0.96
+  },
+  {
+   "id": "ISS12",
+   "rating": "A",
+   "sector": "TEC",
+   "rho": 0.2361,
+   "spread_mult": 0.95
+  },
+  {
+   "id": "ISS13",
+   "rating": "A",
+   "sector": "TEC",
+   "rho": 0.2361,
+   "spread_mult": 0.94
+  },
+  {
+   "id": "ISS14",
+   "rating": "BBB",
+   "sector": "ENE",
+   "rho": 0.2269,
+   "spread_mult": 1.01
+  },
+  {
+   "id": "ISS15",
+   "rating": "BBB",
+   "sector": "FIN",
+   "rho": 0.2269,
+   "spread_mult": 1.03
+  },
+  {
+   "id": "ISS16",
+   "rating": "BBB",
+   "sector": "CON",
+   "rho": 0.2269,
+   "spread_mult": 1.04
+  },
+  {
+   "id": "ISS17",
+   "rating": "BBB",
+   "sector": "IND",
+   "rho": 0.2269,
+   "spread_mult": 1.2
+  },
+  {
+   "id": "ISS18",
+   "rating": "BBB",
+   "sector": "HLT",
+   "rho": 0.2269,
+   "spread_mult": 1.13
+  },
+  {
+   "id": "ISS19",
+   "rating": "BBB",
+   "sector": "HLT",
+   "rho": 0.2269,
+   "spread_mult": 1.07
+  },
+  {
+   "id": "ISS20",
+   "rating": "BBB",
+   "sector": "TEC",
+   "rho": 0.2269,
+   "spread_mult": 1.2
+  },
+  {
+   "id": "ISS21",
+   "rating": "BBB",
+   "sector": "ENE",
+   "rho": 0.2269,
+   "spread_mult": 0.93
+  },
+  {
+   "id": "ISS22",
+   "rating": "BB",
+   "sector": "FIN",
+   "rho": 0.1858,
+   "spread_mult": 0.91
+  },
+  {
+   "id": "ISS23",
+   "rating": "BB",
+   "sector": "CON",
+   "rho": 0.1858,
+   "spread_mult": 1.06
+  },
+  {
+   "id": "ISS24",
+   "rating": "BB",
+   "sector": "IND",
+   "rho": 0.1858,
+   "spread_mult": 0.87
+  },
+  {
+   "id": "ISS25",
+   "rating": "BB",
+   "sector": "IND",
+   "rho": 0.1858,
+   "spread_mult": 0.86
+  },
+  {
+   "id": "ISS26",
+   "rating": "BB",
+   "sector": "HLT",
+   "rho": 0.1858,
+   "spread_mult": 1.03
+  },
+  {
+   "id": "ISS27",
+   "rating": "B",
+   "sector": "TEC",
+   "rho": 0.1306,
+   "spread_mult": 1.01
+  },
+  {
+   "id": "ISS28",
+   "rating": "B",
+   "sector": "ENE",
+   "rho": 0.1306,
+   "spread_mult": 1.17
+  },
+  {
+   "id": "ISS29",
+   "rating": "B",
+   "sector": "FIN",
+   "rho": 0.1306,
+   "spread_mult": 1.07
+  },
+  {
+   "id": "ISS30",
+   "rating": "CCC",
+   "sector": "CON",
+   "rho": 0.12,
+   "spread_mult": 1.03
+  },
+  {
+   "id": "ISS31",
+   "rating": "CCC",
+   "sector": "CON",
+   "rho": 0.12,
+   "spread_mult": 1.02
+  },
+  {
+   "id": "ISS32",
+   "rating": "D",
+   "sector": "IND",
+   "rho": 0.12,
+   "spread_mult": 1.0
+  }
+ ],
+ "positions": [
+  {
+   "id": "BND001",
+   "type": "BOND",
+   "book": "banking",
+   "issuer": "ISS01",
+   "notional": 60000000,
+   "coupon": 0.035,
+   "freq": 2,
+   "maturity": "2038-09-01",
+   "recovery": 0.25,
+   "basis_bp": 0.0
+  },
+  {
+   "id": "BND002",
+   "type": "BOND",
+   "book": "banking",
+   "issuer": "ISS01",
+   "notional": 35000000,
+   "coupon": 0.035,
+   "freq": 2,
+   "maturity": "2035-02-28",
+   "recovery": 0.4,
+   "basis_bp": 3.0
+  },
+  {
+   "id": "BND003",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS02",
+   "notional": 8000000,
+   "coupon": 0.04,
+   "freq": 2,
+   "maturity": "2028-09-20",
+   "recovery": 0.4,
+   "basis_bp": -6.0
+  },
+  {
+   "id": "BND004",
+   "type": "BOND",
+   "book": "banking",
+   "issuer": "ISS03",
+   "notional": 50000000,
+   "coupon": 0.04,
+   "freq": 2,
+   "maturity": "2035-05-28",
+   "recovery": 0.4,
+   "basis_bp": 20.0
+  },
+  {
+   "id": "BND005",
+   "type": "BOND",
+   "book": "banking",
+   "issuer": "ISS04",
+   "notional": 45000000,
+   "coupon": 0.04125,
+   "freq": 2,
+   "maturity": "2030-02-20",
+   "recovery": 0.4,
+   "basis_bp": 31.0
+  },
+  {
+   "id": "BND006",
+   "type": "BOND",
+   "book": "banking",
+   "issuer": "ISS05",
+   "notional": 40000000,
+   "coupon": 0.0475,
+   "freq": 2,
+   "maturity": "2032-08-20",
+   "recovery": 0.4,
+   "basis_bp": 22.0
+  },
+  {
+   "id": "BND007",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS06",
+   "notional": 24000000,
+   "coupon": 0.03875,
+   "freq": 2,
+   "maturity": "2028-05-01",
+   "recovery": 0.4,
+   "basis_bp": -6.0
+  },
+  {
+   "id": "BND008",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS07",
+   "notional": 24000000,
+   "coupon": 0.03875,
+   "freq": 2,
+   "maturity": "2033-11-15",
+   "recovery": 0.4,
+   "basis_bp": 23.0
+  },
+  {
+   "id": "BND009",
+   "type": "BOND",
+   "book": "banking",
+   "issuer": "ISS08",
+   "notional": 55000000,
+   "coupon": 0.04875,
+   "freq": 2,
+   "maturity": "2034-11-01",
+   "recovery": 0.4,
+   "basis_bp": 19.0
+  },
+  {
+   "id": "BND010",
+   "type": "BOND",
+   "book": "banking",
+   "issuer": "ISS09",
+   "notional": 40000000,
+   "coupon": 0.04125,
+   "freq": 2,
+   "maturity": "2030-07-15",
+   "recovery": 0.4,
+   "basis_bp": -1.0
+  },
+  {
+   "id": "BND011",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS10",
+   "notional": 24000000,
+   "coupon": 0.04625,
+   "freq": 2,
+   "maturity": "2038-05-15",
+   "recovery": 0.4,
+   "basis_bp": 2.0
+  },
+  {
+   "id": "BND012",
+   "type": "BOND",
+   "book": "banking",
+   "issuer": "ISS10",
+   "notional": 60000000,
+   "coupon": 0.04875,
+   "freq": 2,
+   "maturity": "2036-07-20",
+   "recovery": 0.4,
+   "basis_bp": 6.0
+  },
+  {
+   "id": "BND013",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS11",
+   "notional": 6000000,
+   "coupon": 0.04,
+   "freq": 2,
+   "maturity": "2037-02-20",
+   "recovery": 0.25,
+   "basis_bp": 39.0
+  },
+  {
+   "id": "BND014",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS12",
+   "notional": 20000000,
+   "coupon": 0.04375,
+   "freq": 2,
+   "maturity": "2035-05-15",
+   "recovery": 0.4,
+   "basis_bp": 20.0
+  },
+  {
+   "id": "BND015",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS13",
+   "notional": 22000000,
+   "coupon": 0.04375,
+   "freq": 2,
+   "maturity": "2036-11-01",
+   "recovery": 0.4,
+   "basis_bp": -3.0
+  },
+  {
+   "id": "BND016",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS14",
+   "notional": 12000000,
+   "coupon": 0.04625,
+   "freq": 2,
+   "maturity": "2035-02-01",
+   "recovery": 0.4,
+   "basis_bp": 11.0
+  },
+  {
+   "id": "BND017",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS15",
+   "notional": 24000000,
+   "coupon": 0.04625,
+   "freq": 2,
+   "maturity": "2038-07-15",
+   "recovery": 0.4,
+   "basis_bp": 27.0
+  },
+  {
+   "id": "BND018",
+   "type": "BOND",
+   "book": "banking",
+   "issuer": "ISS16",
+   "notional": 20000000,
+   "coupon": 0.0475,
+   "freq": 2,
+   "maturity": "2029-03-20",
+   "recovery": 0.4,
+   "basis_bp": 7.0
+  },
+  {
+   "id": "BND019",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS17",
+   "notional": 22000000,
+   "coupon": 0.0525,
+   "freq": 2,
+   "maturity": "2028-12-15",
+   "recovery": 0.4,
+   "basis_bp": 12.0
+  },
+  {
+   "id": "BND020",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS18",
+   "notional": 8000000,
+   "coupon": 0.05125,
+   "freq": 2,
+   "maturity": "2036-09-28",
+   "recovery": 0.4,
+   "basis_bp": 19.0
+  },
+  {
+   "id": "BND021",
+   "type": "BOND",
+   "book": "banking",
+   "issuer": "ISS19",
+   "notional": 60000000,
+   "coupon": 0.055,
+   "freq": 2,
+   "maturity": "2035-12-15",
+   "recovery": 0.4,
+   "basis_bp": -7.0
+  },
+  {
+   "id": "BND022",
+   "type": "BOND",
+   "book": "banking",
+   "issuer": "ISS19",
+   "notional": 20000000,
+   "coupon": 0.05125,
+   "freq": 2,
+   "maturity": "2036-04-01",
+   "recovery": 0.4,
+   "basis_bp": 31.0
+  },
+  {
+   "id": "BND023",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS20",
+   "notional": 12000000,
+   "coupon": 0.05375,
+   "freq": 2,
+   "maturity": "2031-04-28",
+   "recovery": 0.4,
+   "basis_bp": 10.0
+  },
+  {
+   "id": "BND024",
+   "type": "BOND",
+   "book": "banking",
+   "issuer": "ISS21",
+   "notional": 20000000,
+   "coupon": 0.04625,
+   "freq": 2,
+   "maturity": "2031-11-01",
+   "recovery": 0.4,
+   "basis_bp": 32.0
+  },
+  {
+   "id": "BND025",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS22",
+   "notional": 10000000,
+   "coupon": 0.06125,
+   "freq": 2,
+   "maturity": "2029-08-20",
+   "recovery": 0.4,
+   "basis_bp": 23.0
+  },
+  {
+   "id": "BND026",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS23",
+   "notional": 8000000,
+   "coupon": 0.0625,
+   "freq": 2,
+   "maturity": "2030-08-20",
+   "recovery": 0.4,
+   "basis_bp": 22.0
+  },
+  {
+   "id": "BND027",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS24",
+   "notional": -6000000,
+   "coupon": 0.06125,
+   "freq": 2,
+   "maturity": "2028-10-28",
+   "recovery": 0.4,
+   "basis_bp": 31.0
+  },
+  {
+   "id": "BND028",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS25",
+   "notional": -12000000,
+   "coupon": 0.0675,
+   "freq": 2,
+   "maturity": "2035-10-28",
+   "recovery": 0.4,
+   "basis_bp": 34.0
+  },
+  {
+   "id": "BND029",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS26",
+   "notional": 12000000,
+   "coupon": 0.065,
+   "freq": 2,
+   "maturity": "2029-01-20",
+   "recovery": 0.25,
+   "basis_bp": -9.0
+  },
+  {
+   "id": "BND030",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS27",
+   "notional": 8000000,
+   "coupon": 0.08,
+   "freq": 2,
+   "maturity": "2038-07-15",
+   "recovery": 0.25,
+   "basis_bp": -9.0
+  },
+  {
+   "id": "BND031",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS28",
+   "notional": -8000000,
+   "coupon": 0.08375,
+   "freq": 2,
+   "maturity": "2028-01-20",
+   "recovery": 0.4,
+   "basis_bp": 5.0
+  },
+  {
+   "id": "BND032",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS28",
+   "notional": 10000000,
+   "coupon": 0.0875,
+   "freq": 2,
+   "maturity": "2032-08-15",
+   "recovery": 0.4,
+   "basis_bp": 21.0
+  },
+  {
+   "id": "BND033",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS29",
+   "notional": 6000000,
+   "coupon": 0.07875,
+   "freq": 2,
+   "maturity": "2030-10-20",
+   "recovery": 0.25,
+   "basis_bp": 38.0
+  },
+  {
+   "id": "BND034",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS30",
+   "notional": -12000000,
+   "coupon": 0.10875,
+   "freq": 2,
+   "maturity": "2037-04-15",
+   "recovery": 0.4,
+   "basis_bp": -5.0
+  },
+  {
+   "id": "BND035",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS31",
+   "notional": 8000000,
+   "coupon": 0.10625,
+   "freq": 2,
+   "maturity": "2035-11-20",
+   "recovery": 0.4,
+   "basis_bp": 30.0
+  },
+  {
+   "id": "BND036",
+   "type": "BOND",
+   "book": "trading",
+   "issuer": "ISS32",
+   "notional": 8000000,
+   "coupon": 0.07375,
+   "freq": 2,
+   "maturity": "2033-03-28",
+   "recovery": 0.4,
+   "basis_bp": 19.0
+  },
+  {
+   "id": "IRS001",
+   "type": "IRS",
+   "book": "banking",
+   "notional": 60000000,
+   "fixed_rate": 0.031,
+   "freq": 1,
+   "start": "2025-03-30",
+   "maturity": "2028-03-30",
+   "float_accrued": 1.0108
+  },
+  {
+   "id": "IRS002",
+   "type": "IRS",
+   "book": "trading",
+   "notional": -40000000,
+   "fixed_rate": 0.036,
+   "freq": 2,
+   "start": "2025-03-30",
+   "maturity": "2029-03-30",
+   "float_accrued": 1.0108
+  },
+  {
+   "id": "IRS003",
+   "type": "IRS",
+   "book": "trading",
+   "notional": 50000000,
+   "fixed_rate": 0.0345,
+   "freq": 1,
+   "start": "2025-03-30",
+   "maturity": "2031-03-30",
+   "float_accrued": 1.0108
+  },
+  {
+   "id": "IRS004",
+   "type": "IRS",
+   "book": "trading",
+   "notional": -35000000,
+   "fixed_rate": 0.0412,
+   "freq": 2,
+   "start": "2025-03-30",
+   "maturity": "2031-03-30",
+   "float_accrued": 1.0108
+  },
+  {
+   "id": "IRS005",
+   "type": "IRS",
+   "book": "banking",
+   "notional": 40000000,
+   "fixed_rate": 0.0365,
+   "freq": 1,
+   "start": "2025-03-30",
+   "maturity": "2033-03-30",
+   "float_accrued": 1.0108
+  },
+  {
+   "id": "IRS006",
+   "type": "IRS",
+   "book": "banking",
+   "notional": 45000000,
+   "fixed_rate": 0.0385,
+   "freq": 2,
+   "start": "2025-03-30",
+   "maturity": "2036-03-30",
+   "float_accrued": 1.0108
+  },
+  {
+   "id": "IRS007",
+   "type": "IRS",
+   "book": "trading",
+   "notional": -12000000,
+   "fixed_rate": 0.0425,
+   "freq": 1,
+   "start": "2027-03-30",
+   "maturity": "2046-03-30",
+   "float_accrued": 1.0
+  },
+  {
+   "id": "IRS008",
+   "type": "IRS",
+   "book": "trading",
+   "notional": 8000000,
+   "fixed_rate": 0.041,
+   "freq": 2,
+   "start": "2027-03-30",
+   "maturity": "2056-03-30",
+   "float_accrued": 1.0
+  },
+  {
+   "id": "OPT001",
+   "type": "EQOPT",
+   "book": "trading",
+   "underlying": "AXL",
+   "cp": "C",
+   "strike": 120.0,
+   "expiry": "2026-08-29",
+   "quantity": 400000
+  },
+  {
+   "id": "OPT002",
+   "type": "EQOPT",
+   "book": "trading",
+   "underlying": "BRN",
+   "cp": "C",
+   "strike": 50.0,
+   "expiry": "2026-10-03",
+   "quantity": -600000
+  },
+  {
+   "id": "OPT003",
+   "type": "EQOPT",
+   "book": "trading",
+   "underlying": "CTO",
+   "cp": "P",
+   "strike": 279.0,
+   "expiry": "2026-10-28",
+   "quantity": -200000
+  },
+  {
+   "id": "OPT004",
+   "type": "EQOPT",
+   "book": "trading",
+   "underlying": "DLX",
+   "cp": "P",
+   "strike": 81.0,
+   "expiry": "2027-01-06",
+   "quantity": -250000
+  },
+  {
+   "id": "OPT005",
+   "type": "EQOPT",
+   "book": "trading",
+   "underlying": "AXL",
+   "cp": "C",
+   "strike": 132.0,
+   "expiry": "2027-02-25",
+   "quantity": -300000
+  },
+  {
+   "id": "OPT006",
+   "type": "EQOPT",
+   "book": "trading",
+   "underlying": "BRN",
+   "cp": "C",
+   "strike": 48.0,
+   "expiry": "2027-06-15",
+   "quantity": 500000
+  },
+  {
+   "id": "OPT007",
+   "type": "EQOPT",
+   "book": "trading",
+   "underlying": "CTO",
+   "cp": "P",
+   "strike": 264.0,
+   "expiry": "2027-06-30",
+   "quantity": -120000
+  },
+  {
+   "id": "OPT008",
+   "type": "EQOPT",
+   "book": "trading",
+   "underlying": "DLX",
+   "cp": "P",
+   "strike": 98.0,
+   "expiry": "2027-08-24",
+   "quantity": 150000
+  },
+  {
+   "id": "OPT009",
+   "type": "EQOPT",
+   "book": "trading",
+   "underlying": "AXL",
+   "cp": "C",
+   "strike": 120.0,
+   "expiry": "2027-12-22",
+   "quantity": 250000
+  },
+  {
+   "id": "OPT010",
+   "type": "EQOPT",
+   "book": "trading",
+   "underlying": "BRN",
+   "cp": "C",
+   "strike": 43.0,
+   "expiry": "2028-05-30",
+   "quantity": -300000
+  },
+  {
+   "id": "CDS001",
+   "type": "CDS",
+   "book": "trading",
+   "issuer": "ISS09",
+   "notional": 10000000,
+   "coupon": 0.01,
+   "maturity": "2029-06-20",
+   "recovery": 0.4
+  },
+  {
+   "id": "CDS002",
+   "type": "CDS",
+   "book": "trading",
+   "issuer": "ISS11",
+   "notional": -12000000,
+   "coupon": 0.01,
+   "maturity": "2031-12-20",
+   "recovery": 0.4
+  },
+  {
+   "id": "CDS003",
+   "type": "CDS",
+   "book": "trading",
+   "issuer": "ISS13",
+   "notional": 8000000,
+   "coupon": 0.01,
+   "maturity": "2031-06-20",
+   "recovery": 0.4
+  },
+  {
+   "id": "CDS004",
+   "type": "CDS",
+   "book": "trading",
+   "issuer": "ISS15",
+   "notional": 15000000,
+   "coupon": 0.01,
+   "maturity": "2031-12-20",
+   "recovery": 0.4
+  },
+  {
+   "id": "CDS005",
+   "type": "CDS",
+   "book": "trading",
+   "issuer": "ISS17",
+   "notional": -10000000,
+   "coupon": 0.01,
+   "maturity": "2033-06-20",
+   "recovery": 0.4
+  },
+  {
+   "id": "CDS006",
+   "type": "CDS",
+   "book": "trading",
+   "issuer": "ISS19",
+   "notional": 6000000,
+   "coupon": 0.01,
+   "maturity": "2031-12-20",
+   "recovery": 0.4
+  },
+  {
+   "id": "CDS007",
+   "type": "CDS",
+   "book": "trading",
+   "issuer": "ISS21",
+   "notional": -8000000,
+   "coupon": 0.01,
+   "maturity": "2029-06-20",
+   "recovery": 0.4
+  },
+  {
+   "id": "CDS008",
+   "type": "CDS",
+   "book": "trading",
+   "issuer": "ISS23",
+   "notional": 12000000,
+   "coupon": 0.05,
+   "maturity": "2031-12-20",
+   "recovery": 0.4
+  },
+  {
+   "id": "CDS009",
+   "type": "CDS",
+   "book": "trading",
+   "issuer": "ISS25",
+   "notional": 5000000,
+   "coupon": 0.05,
+   "maturity": "2036-06-20",
+   "recovery": 0.4
+  },
+  {
+   "id": "CDS010",
+   "type": "CDS",
+   "book": "trading",
+   "issuer": "ISS27",
+   "notional": -6000000,
+   "coupon": 0.05,
+   "maturity": "2031-12-20",
+   "recovery": 0.4
+  },
+  {
+   "id": "CDS011",
+   "type": "CDS",
+   "book": "trading",
+   "issuer": "ISS29",
+   "notional": 9000000,
+   "coupon": 0.05,
+   "maturity": "2031-06-20",
+   "recovery": 0.4
+  },
+  {
+   "id": "CDS012",
+   "type": "CDS",
+   "book": "trading",
+   "issuer": "ISS31",
+   "notional": -5000000,
+   "coupon": 0.05,
+   "maturity": "2028-12-20",
+   "recovery": 0.4
+  }
+ ]
+}

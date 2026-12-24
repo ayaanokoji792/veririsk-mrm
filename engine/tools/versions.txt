@@ -1,0 +1,6 @@
+# tool       minimum  needed by
+g++          13       engine
+cmake        3.28     engine
+make         4.3      engine
+uv           0        all
+latexmk      0        all

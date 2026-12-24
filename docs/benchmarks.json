@@ -1,0 +1,5 @@
+{
+ "about": "Wall times for the README table, measured by hand. Every other speed is read from engine/results.",
+ "credit_run": "2.7 s, 4 threads, Intel Xeon at 2.10 GHz",
+ "reproduce_time": "68 s with the locked Python packages, 4 threads, Intel Xeon at 2.10 GHz"
+}

@@ -1,0 +1,2 @@
+cpu,hardware_threads,isa,compiler
+Intel(R)_Xeon(R)_Processor_@_2.30GHz,4,avx512,GNU_13.3.0

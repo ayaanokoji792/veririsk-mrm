@@ -1,0 +1,135 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "veririsk.quotes/1",
+ "title": "veririsk.quotes/1",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "ois_par",
+  "cds_par",
+  "options"
+ ],
+ "properties": {
+  "schema": {
+   "const": "veririsk.quotes/1"
+  },
+  "ois_par": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 10,
+   "maxItems": 10
+  },
+  "cds_par": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "AAA",
+    "AA",
+    "A",
+    "BBB",
+    "BB",
+    "B",
+    "CCC"
+   ],
+   "properties": {
+    "AAA": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 5,
+     "maxItems": 5
+    },
+    "AA": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 5,
+     "maxItems": 5
+    },
+    "A": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 5,
+     "maxItems": 5
+    },
+    "BBB": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 5,
+     "maxItems": 5
+    },
+    "BB": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 5,
+     "maxItems": 5
+    },
+    "B": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 5,
+     "maxItems": 5
+    },
+    "CCC": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 5,
+     "maxItems": 5
+    }
+   }
+  },
+  "options": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "otm_price"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+     },
+     "otm_price": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "minItems": 5,
+       "maxItems": 5
+      },
+      "minItems": 4,
+      "maxItems": 4
+     }
+    }
+   }
+  }
+ }
+}

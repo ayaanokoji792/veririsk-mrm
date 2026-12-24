@@ -1,0 +1,21 @@
+{
+ "schema": "veririsk.tolerances/1",
+ "rule": "strings and integers match exactly; a float passes if |a-b| <= abs + rel*|b|, b from the golden file",
+ "files": {
+  "positions.csv":          {"keys": ["id"], "abs": 1e-4, "rel": 1e-9},
+  "buckets.csv":            {"keys": ["id", "factor"], "abs": 1e-4, "rel": 1e-8},
+  "ladder.csv":             {"keys": ["book", "grid", "x", "y"], "abs": 1e-3, "rel": 1e-9},
+  "market_risk.csv":        {"keys": ["book", "horizon", "measure", "alpha_bp"], "abs": 1e-3, "rel": 1e-9},
+  "scenarios.csv":          {"keys": ["book", "horizon", "scenario"], "abs": 1e-3, "rel": 1e-9},
+  "backtest.csv":           {"keys": ["history", "date"], "abs": 1e-3, "rel": 1e-9},
+  "explain.csv":            {"keys": ["book", "date"], "abs": 1e-2, "rel": 1e-8},
+  "stress_positions.csv":   {"keys": ["scenario", "id"], "abs": 1e-4, "rel": 1e-9},
+  "class_corr_stress.csv":  {"keys": ["scenario", "horizon"], "abs": 1e-3, "rel": 1e-9},
+  "credit.csv":             {"keys": ["measure", "copula", "scenario", "method", "n", "replication"], "abs": 1e-2, "rel": 1e-7},
+  "convergence.csv":        {"keys": ["measure", "copula", "scenario", "method", "n", "replication"], "abs": 1e-2, "rel": 1e-7},
+  "credit_contrib.csv":     {"keys": ["measure", "issuer"], "abs": 1e-2, "rel": 1e-7},
+  "credit_hist.csv":        {"keys": ["measure", "bin_lo"], "abs": 1e-6, "rel": 1e-12},
+  "pilot.csv":              {"keys": ["measure"], "abs": 1e-9, "rel": 1e-8},
+  "benchmark.csv":          {"keys": ["obligors"], "abs": 1e-9, "rel": 1e-7}
+ }
+}

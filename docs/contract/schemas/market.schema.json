@@ -1,0 +1,324 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "veririsk.market/1",
+ "title": "veririsk.market/1",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "asof",
+  "currency",
+  "ois",
+  "credit",
+  "equity",
+  "sectors",
+  "sector_corr",
+  "transition"
+ ],
+ "properties": {
+  "schema": {
+   "const": "veririsk.market/1"
+  },
+  "asof": {
+   "type": "string",
+   "format": "date",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "currency": {
+   "const": "USD"
+  },
+  "ois": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "tenors",
+    "zero"
+   ],
+   "properties": {
+    "tenors": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 10,
+     "maxItems": 10
+    },
+    "zero": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": -0.05,
+      "maximum": 0.3
+     },
+     "minItems": 10,
+     "maxItems": 10
+    }
+   }
+  },
+  "credit": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "recovery_quote",
+    "tenors",
+    "spread"
+   ],
+   "properties": {
+    "recovery_quote": {
+     "type": "number",
+     "minimum": 0,
+     "exclusiveMaximum": 1
+    },
+    "tenors": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 5,
+     "maxItems": 5
+    },
+    "spread": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "AAA",
+      "AA",
+      "A",
+      "BBB",
+      "BB",
+      "B",
+      "CCC"
+     ],
+     "properties": {
+      "AAA": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "minItems": 5,
+       "maxItems": 5
+      },
+      "AA": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "minItems": 5,
+       "maxItems": 5
+      },
+      "A": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "minItems": 5,
+       "maxItems": 5
+      },
+      "BBB": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "minItems": 5,
+       "maxItems": 5
+      },
+      "BB": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "minItems": 5,
+       "maxItems": 5
+      },
+      "B": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "minItems": 5,
+       "maxItems": 5
+      },
+      "CCC": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "minItems": 5,
+       "maxItems": 5
+      }
+     }
+    }
+   }
+  },
+  "equity": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "spot",
+     "div_yield",
+     "vol"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+     },
+     "spot": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "div_yield": {
+      "type": "number"
+     },
+     "vol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "expiries",
+       "logm",
+       "sigma"
+      ],
+      "properties": {
+       "expiries": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "minItems": 4,
+        "maxItems": 4
+       },
+       "logm": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 5,
+        "maxItems": 5
+       },
+       "sigma": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 5
+         },
+         "minItems": 5,
+         "maxItems": 5
+        },
+        "minItems": 4,
+        "maxItems": 4
+       }
+      }
+     }
+    }
+   }
+  },
+  "sectors": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 6,
+   "maxItems": 6,
+   "uniqueItems": true
+  },
+  "sector_corr": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "number",
+     "minimum": -1,
+     "maximum": 1
+    },
+    "minItems": 6,
+    "maxItems": 6
+   },
+   "minItems": 6,
+   "maxItems": 6
+  },
+  "transition": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "states",
+    "generator",
+    "p_3m",
+    "p_1y"
+   ],
+   "properties": {
+    "states": {
+     "const": [
+      "AAA",
+      "AA",
+      "A",
+      "BBB",
+      "BB",
+      "B",
+      "CCC",
+      "D"
+     ]
+    },
+    "generator": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 8,
+      "maxItems": 8
+     },
+     "minItems": 8,
+     "maxItems": 8
+    },
+    "p_3m": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "minItems": 8,
+      "maxItems": 8
+     },
+     "minItems": 8,
+     "maxItems": 8
+    },
+    "p_1y": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "minItems": 8,
+      "maxItems": 8
+     },
+     "minItems": 8,
+     "maxItems": 8
+    }
+   }
+  }
+ }
+}

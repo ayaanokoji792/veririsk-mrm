@@ -1,0 +1,106 @@
+{
+ "schema": "veririsk.findings/1",
+ "reference": "golden",
+ "discrepancies": [
+  {
+   "id": "DIS-01",
+   "kind": "precision",
+   "where": "SPEC 9, IRC 99.9%; credit.csv",
+   "reference_says": "30.62m, 95% interval 30.52m to 30.73m",
+   "challenger_finds": "30.50m (error 3k). The printed interval misses it.",
+   "evidence": "Fourier inversion, and the mean of the reference's own 48 replications at 32,768 paths: 30.51m (error 20k)",
+   "why": "One draw that came out +0.38% high, inside an interval that is too narrow: a run's reported error is 77% to 100% of the real spread",
+   "suggested_action": "Quote the pooled value, or build the interval from the spread across replications"
+  },
+  {
+   "id": "DIS-02",
+   "kind": "text",
+   "where": "SPEC 9 (47%) and SPEC 10 (about 50%)",
+   "reference_says": "Student-t with 4 df raises the EC loss by 47%, and EC by about 50%",
+   "challenger_finds": "Loss before EL +46.6%, economic capital +48.4%, IRC +40.1%",
+   "evidence": "copula_uplift.csv. The reference t run has an interval of 98.55m to 106.45m, so by itself it supports anything from +43% to +54%",
+   "why": "The two figures measure different things. Expected loss is almost the same under both copulas, so taking it off the top and the bottom makes the ratio larger. The reference's t run also has 18 times the error of its Gaussian one",
+   "suggested_action": "Say which measure a percentage refers to, and quote 48% for capital"
+  },
+  {
+   "id": "DIS-03",
+   "kind": "precision",
+   "where": "SPEC 9 table and CRD-16: IRC under the Student-t copula, 4 df",
+   "reference_says": "41.90m, +37.4% over the Gaussian run",
+   "challenger_finds": "42.73m, +40.1%",
+   "evidence": "copula_uplift.csv, and a fresh simulation of 4.2 million paths: 42.70m (error 0.18m)",
+   "why": "The reference has 524,288 plain paths and an error of 0.48m; the draw came out low, within its own interval, so this is noise and not a bug",
+   "suggested_action": "Quote 40% for the IRC, or run the t copula with more paths"
+  },
+  {
+   "id": "DIS-04",
+   "kind": "scope",
+   "where": "SPEC 4 and 10: 1-day x sqrt(10) lowers the number by about 8%",
+   "reference_says": "10-day VaR 9.49m against 8.75m, -7.9%",
+   "challenger_finds": "Confirmed for 99% VaR. For 97.5% ES, the measure in the newer rules, the sign flips: 9.09m against 9.45m, +4.0%",
+   "evidence": "sqrt10_comparison.csv. A block bootstrap puts the VaR gap between -33% and +70%; scaling comes out lower in 51% of resamples",
+   "why": "Adding up ten real days instead of scaling one gives +6.5%: days are not independent and the tail shape changes. Curvature adds +1.9%. 500 overlapping days hold about 50 independent 10-day periods, too few to establish an 8% difference",
+   "suggested_action": "Keep real 10-day moves for the reason given (no assumption of independence), but do not present 8% as a stable property"
+  },
+  {
+   "id": "DIS-05",
+   "kind": "text",
+   "where": "SPEC 5: the reported SE is 77% to 100% of the real spread",
+   "reference_says": "77% to 100%",
+   "challenger_finds": "76.1% to 99.8%",
+   "evidence": "convergence.json, from the reference's own rows (EC, 8,192 paths)",
+   "why": "Probably rounding or an earlier run",
+   "suggested_action": "Write 76% to 100%"
+  },
+  {
+   "id": "DIS-06",
+   "kind": "text",
+   "where": "SPEC 5: shifting the factors alone cut the variance 1.4 times for EC and raised it for IRC",
+   "reference_says": "1.4 for EC, below 1 for IRC",
+   "challenger_finds": "By the reported error: 0.9 for EC and 0.5 for IRC. By the real spread over 48 replications: 2.1 to 2.9 for EC and 1.1 to 1.2 for IRC",
+   "evidence": "importance_sampling_variants.csv, convergence.json",
+   "why": "The figure depends on which pilot supplies the shift, and the text does not say. The conclusion stands: the shift alone is worth little, because it cannot make a single name default",
+   "suggested_action": "State the pilot used, or drop the figure"
+  },
+  {
+   "id": "DIS-07",
+   "kind": "text",
+   "where": "SPEC 2: two banking positions are very large (ISS10 and ISS19)",
+   "reference_says": "Two very large banking positions",
+   "challenger_finds": "The three largest banking bonds are 60m each, and the largest banking exposure is ISS01, 95m of notional rated AAA, against 80m for ISS19 and 60m for ISS10. ISS01 carries only 8% of the tail",
+   "evidence": "portfolio.json, concentration.csv",
+   "why": "The tail follows size times default probability. ISS10 and ISS19 are large and rated A and BBB. The chance that at least one defaults in a year is 0.30%, about three times the 0.1% tail, so the 99.9% loss sits on their default",
+   "suggested_action": "Describe the two names as large for their rating"
+  },
+  {
+   "id": "DIS-08",
+   "kind": "scope",
+   "where": "SPEC 2: name concentration is visible in every credit view",
+   "reference_says": "They carry about 73% of the economic capital tail, so name concentration is visible in every credit view",
+   "challenger_finds": "In the IRC those two carry 4%. The IRC tail is concentrated in other names: ISS17 39%, ISS31 23%, ISS27 17%",
+   "evidence": "concentration.csv",
+   "why": "The IRC covers the trading book only, and the two large bonds are in the banking book",
+   "suggested_action": "Report concentration for each measure by name"
+  },
+  {
+   "id": "DIS-09",
+   "kind": "gap",
+   "where": "SPEC 5: thresholds are normal quantiles of cumulative probabilities",
+   "reference_says": "No guard is mentioned",
+   "challenger_finds": "The CCC row of P(3m) adds up to one rounding step above 1. The normal quantile of that sum is NaN",
+   "evidence": "Seen while building this suite: the IRC importance sampling run returned NaN until the sum was capped at 1",
+   "why": "A naive run hides it: every comparison with NaN is false, and here that happens to give the right state",
+   "suggested_action": "Add: cap the cumulative probability at 1"
+  },
+  {
+   "id": "DIS-10",
+   "kind": "gap",
+   "where": "SPEC 7: benchmark with one factor",
+   "reference_says": "Dimensions 0 to 5 are the factors",
+   "challenger_finds": "The reference uses dimension 0 for the single factor and starts the obligors at dimension 1",
+   "evidence": "benchmark.csv reproduces only that way",
+   "why": "The dimension rule in section 5 assumes six factors",
+   "suggested_action": "State the rule for one factor"
+  }
+ ]
+}

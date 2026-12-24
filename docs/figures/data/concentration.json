@@ -1,0 +1,41 @@
+{
+ "EC": {
+  "names": [
+   "ISS10",
+   "ISS19"
+  ],
+  "es_9990": 80284824.95789619,
+  "var_9990": 68906540.56812067,
+  "el": 2513157.5638724063,
+  "reference_share_of_es": 0.7315022194264151,
+  "fourier_share_of_es": 0.7318297018821847,
+  "fourier_share_of_var": 0.819258877199912,
+  "herfindahl_of_positive_shares": 0.26469489871369534,
+  "prob_one_or_both_default": 0.00296945586960895,
+  "without_ISS10": {
+   "var_9990": 63443809.026008144,
+   "economic_capital": 61252420.24915961
+  },
+  "without_ISS19": {
+   "var_9990": 52918668.504888326,
+   "economic_capital": 50766995.47844176
+  },
+  "without_both": {
+   "var_9990": 42362602.898256145,
+   "economic_capital": 40532698.658833444
+  }
+ },
+ "IRC": {
+  "names": [
+   "ISS10",
+   "ISS19"
+  ],
+  "es_9990": 35401343.41370368,
+  "var_9990": 30503596.435522385,
+  "el": 1239760.909005555,
+  "reference_share_of_es": 0.03940111789389214,
+  "fourier_share_of_es": 0.038806681364777496,
+  "fourier_share_of_var": 0.0375989382397585,
+  "herfindahl_of_positive_shares": 0.23580003027368987
+ }
+}

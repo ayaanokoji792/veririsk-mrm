@@ -1,0 +1,24 @@
+{
+ "schema": "veririsk.dashboard/1",
+ "source": "run",
+ "asof": "2026-06-30",
+ "files": {
+  "backtest.csv": "71253cf1de3d448f326c9e9cf7e999f741393abf44ba6dbaec83515edb9b9425",
+  "class_corr_grid.csv": "2c8e8c0482d46cd70b3e19cae5cc03e2a5153844ac2959c3eafd73e159f8f543",
+  "class_corr_stress.csv": "711fdfb79237c979aa52bb1634164f9d3d4960a623e553bd662068a8829e8462",
+  "copula_contrib.csv": "06f237f7a27a00b6097699c9e2ab5948c98570ffed33707553f22677fea608fb",
+  "copula_hist.csv": "11391af9cedb209bede6e5b4e56f1e3f6a37c76109e4715c5836332a098e0c74",
+  "copula_summary.csv": "2aedce3d1085717e855fa5365484199a405d100ae5d2e1c0bbd1256698cca6a1",
+  "copula_uplift.csv": "fc0a5e572a2636046a8ec46de25aa0eb3e5bab5619b5376b9831b5cc04c4e74c",
+  "credit.csv": "9907dd8f544e2dde7328ae4c2b48bb73701b6078186b92ced9e964e3cb3dc3ec",
+  "credit_contrib.csv": "4b57e5b3eafd717f5b731a3da4347e4e7bc861015b28eaf11e8ec69f9215420f",
+  "credit_corr_grid.csv": "c80bef5f6e527fe265815809348c771bda442108faa6b185d169913f9ce4eaa3",
+  "fourier_vs_simulation.csv": "cdfd074f036e8285f2be4d9267e73fd199fa951dbbb66bffbc2baf9c3cd06600",
+  "ladder.csv": "2a43071182955595fa256a516a189634ab028aeed88e131453d9e15775c02ac2",
+  "market_risk.csv": "80ff4e2d27fb9c98f3db53f90dd674306ba3043d4a43413cf2963c8c01a2483b",
+  "portfolio.json": "a7d24f42a737a3ef6ddeff3f5bba3d678740a0284cf21e922908dd6cd958cc7b",
+  "scenarios.csv": "8274d1bcde15cbdba8522c0a1a0db8fec03821260c5247a46b41e15ec6769c4c",
+  "stress_positions.csv": "ad11abc07dd5d1afbef2bd1816842174e020ffe0f0dc7c0d393cd84cc35143c7",
+  "validation.json": "e17e1353cff7ca10a2d65a1e223c102659627e26ec36270cfb16be875904f296"
+ }
+}

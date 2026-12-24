@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>veririsk-mrm risk desk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Market and credit risk results of a synthetic trading and banking book, with their validation findings.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="titlebar">
+      <div>
+        <h1>Risk desk</h1>
+        <p id="context">Loading results…</p>
+      </div>
+      <p id="source" class="badge"></p>
+    </div>
+    <p id="headline" class="headline"></p>
+    <dl id="kpis" class="kpis"></dl>
+  </div>
+  <nav aria-label="Sections"><div class="wrap scroll">
+    <a href="#market">VaR and ES</a><a href="#credit">Credit losses</a><a href="#names">Concentration</a>
+    <a href="#stress">Stress</a><a href="#backtest">Backtest</a><a href="#validation">Validation</a>
+  </div></nav>
+</header>
+
+<main class="wrap" id="main" hidden>
+
+<section id="market">
+  <h2>VaR and expected shortfall by risk class</h2>
+  <p class="lead" id="market-lead"></p>
+  <div class="controls">
+    <fieldset data-key="mMeasure"><legend>Measure</legend>
+      <button value="ES">ES 97.5%</button><button value="VaR">VaR 99%</button></fieldset>
+    <fieldset data-key="mHorizon"><legend>10-day horizon</legend>
+      <button value="overlap">Overlapping 10-day</button><button value="sqrt">1-day × √10</button><button value="both">Compare both</button></fieldset>
+    <fieldset data-key="mBook"><legend>Book</legend>
+      <button value="trading">Trading</button><button value="banking">Banking</button></fieldset>
+  </div>
+  <div class="grid two">
+    <figure><figcaption>Standalone risk by class, less diversification<span>USD millions</span></figcaption>
+      <div class="plot"><canvas id="c-waterfall" role="img" aria-label="Waterfall of risk by class"></canvas></div>
+      <details><summary>Table</summary><div class="scroll" id="t-waterfall"></div></details></figure>
+    <figure><figcaption>The 500 scenario losses behind the number<span>Scenarios per USD 1m bin</span></figcaption>
+      <div class="plot"><canvas id="c-scen" role="img" aria-label="Histogram of scenario losses"></canvas></div>
+      <p class="note">Overlapping windows hold only about 50 independent 10-day periods, so the printed VaR interval understates the real uncertainty.</p></figure>
+  </div>
+</section>
+
+<section id="credit">
+  <h2>Credit migration and default losses</h2>
+  <p class="lead" id="credit-lead"></p>
+  <div class="controls">
+    <fieldset data-key="copula"><legend>Copula</legend>
+      <button value="gaussian">Gaussian</button><button value="student_t4">Student-t, 4 df</button></fieldset>
+    <fieldset data-key="cMeasure"><legend>Measure</legend>
+      <button value="EC">Economic capital</button><button value="IRC">Incremental risk charge</button></fieldset>
+  </div>
+  <div class="grid two">
+    <figure><figcaption>One-year loss, split by whether anything defaulted<span>Share of paths, %</span></figcaption>
+      <div class="plot"><canvas id="c-loss" role="img" aria-label="Histogram of credit losses"></canvas></div>
+      <p class="note" id="loss-note"></p></figure>
+    <figure><figcaption>Chance that the loss exceeds a given size<span>Log scale</span></figcaption>
+      <div class="plot"><canvas id="c-exceed" role="img" aria-label="Loss exceedance curve for both copulas"></canvas></div>
+      <details><summary>Table</summary><div class="scroll" id="t-copula"></div></details></figure>
+  </div>
+</section>
+
+<section id="names">
+  <h2>Name concentration in the capital tail</h2>
+  <p class="lead" id="names-lead"></p>
+  <figure class="wide"><figcaption id="build-title">How the tail number is built<span>USD millions</span></figcaption>
+    <div class="build" id="build"></div></figure>
+  <div class="grid two">
+    <figure><figcaption>Share of the 99.9% expected shortfall, ten largest names<span>USD millions</span></figcaption>
+      <div class="plot tall"><canvas id="c-names" role="img" aria-label="Largest contributors to the capital tail"></canvas></div></figure>
+    <figure><figcaption>Who they are<span>Net exposure is bonds less protection bought</span></figcaption>
+      <div class="scroll" id="t-names"></div></figure>
+  </div>
+  <p class="note">The copula and measure buttons above also drive this section.</p>
+</section>
+
+<section id="stress">
+  <h2>Stress sliders</h2>
+  <p class="lead">Move the market and read the loss. The first four sliders change today's value of the book. Correlation changes the risk numbers instead, because it says how losses combine and not what a position is worth.</p>
+  <div class="grid stress">
+    <div class="panel" id="sliders">
+      <label for="s-rate">Interest rates, parallel <output id="o-rate"></output><input type="range" id="s-rate" min="-200" max="200" step="5"></label>
+      <label for="s-spread">Credit spreads <output id="o-spread"></output><input type="range" id="s-spread" min="0.5" max="4" step="0.05"></label>
+      <label for="s-spot">Equity prices <output id="o-spot"></output><input type="range" id="s-spot" min="-30" max="30" step="1"></label>
+      <label for="s-vol">Equity volatility <output id="o-vol"></output><input type="range" id="s-vol" min="0.6" max="2.5" step="0.05"></label>
+      <label for="s-corr">Correlation, move toward 1 <output id="o-corr"></output><input type="range" id="s-corr" min="0" max="90" step="1"></label>
+      <div class="presets" id="presets"></div>
+    </div>
+    <div>
+      <dl class="kpis small" id="stress-kpis"></dl>
+      <figure><figcaption>Profit or loss by book and driver<span>USD millions</span></figcaption>
+        <div class="plot short"><canvas id="c-stress" role="img" aria-label="Stress profit and loss by book"></canvas></div></figure>
+    </div>
+  </div>
+  <div class="grid two">
+    <figure><figcaption>Whole-book P&amp;L along each axis, other sliders held<span>USD millions</span></figcaption>
+      <div class="pair"><div class="plot short"><canvas id="c-prate" role="img" aria-label="P&L against rates"></canvas></div>
+      <div class="plot short"><canvas id="c-pspot" role="img" aria-label="P&L against equity prices"></canvas></div></div></figure>
+    <figure><figcaption>Tail risk as correlation rises<span>Multiple of the base number</span></figcaption>
+      <div class="plot short"><canvas id="c-corr" role="img" aria-label="Risk against correlation"></canvas></div>
+      <p class="note">The VaR line is uneven because it follows one ranked loss out of 500.</p></figure>
+  </div>
+  <figure class="wide"><figcaption>For comparison: the two authored scenarios, fully revalued<span>USD millions</span></figcaption>
+    <div class="scroll" id="t-scen"></div></figure>
+  <p class="note">P&amp;L is read between the nodes of the engine's revaluation grids, one for rates with spreads and one for spot with volatility, and the two are added. The interaction between the grids is therefore left out. Against full revaluation by the reference model at 400 random slider settings, the typical miss was $0.2m and the largest $0.9m, on a typical P&amp;L of $53m. The authored scenarios also bend the curves, widen the bond basis and use a separate shock for each rating and stock, so the sliders cannot match them exactly.</p>
+</section>
+
+<section id="backtest">
+  <h2>Backtest and Basel traffic light</h2>
+  <p class="lead" id="bt-lead"></p>
+  <div class="controls">
+    <fieldset data-key="history"><legend>Market history</legend>
+      <button value="main">Main, with stress regimes</button><button value="null">Control, no regimes</button></fieldset>
+    <label class="slider" for="s-day">250-day window ends <output id="o-day"></output><input type="range" id="s-day" min="250" max="1000" step="1"></label>
+  </div>
+  <div class="grid light">
+    <figure><figcaption>Daily P&amp;L against the 99% VaR limit<span>USD millions</span></figcaption>
+      <div class="plot"><canvas id="c-bt" role="img" aria-label="Daily profit and loss with VaR limit and exceptions"></canvas></div></figure>
+    <div class="panel lights" id="lights"></div>
+  </div>
+  <div class="grid two">
+    <figure><figcaption>Exceptions in the trailing 250 days<span>Count</span></figcaption>
+      <div class="plot short"><canvas id="c-roll" role="img" aria-label="Rolling count of exceptions"></canvas></div></figure>
+    <figure><figcaption>Every exception<span>USD millions</span></figcaption>
+      <div class="scroll limit" id="t-exc"></div></figure>
+  </div>
+</section>
+
+<section id="validation">
+  <h2>Validation register</h2>
+  <p class="lead" id="val-lead"></p>
+  <div class="controls"><fieldset data-key="tests"><legend>Show</legend>
+    <button value="FAIL">Findings</button><button value="integrity">Integrity tests</button><button value="info">Sensitivities</button><button value="all">All</button></fieldset></div>
+  <div class="scroll" id="t-tests"></div>
+</section>
+</main>
+
+<footer class="wrap" id="foot"></footer>
+<script src="vendor/chart-4.5.1.umd.min.js"></script>
+<script src="js/model.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

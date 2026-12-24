@@ -1,0 +1,9 @@
+sr_26_2,sr_11_7,what_the_suite_provides,evidence
+III Overview: materiality and effective challenge,III Overview; VI Governance (effective challenge),Second implementation written from the specification; plus a second method for the credit tail,replication.json; fourier_vs_simulation.csv
+IV Model development and use: testing,IV Model development; implementation and use,Input rules; byte-for-byte data rebuild; calibration against a known truth,CAL-01 to CAL-05; mrm check-contract; mrm gen-data
+V Conceptual soundness,V.1 Evaluation of conceptual soundness,Prices against quadrature; Greeks against bumps; copula and square-root-of-time alternatives; benchmark with a known answer,PRC-01; GRK-01 to GRK-04; CRD-01 to CRD-19; copula_uplift.csv; sqrt10_comparison.csv
+V Outcomes analysis,V.3 Outcomes analysis,Kupiec; Christoffersen and ES backtests with exact p-values; P&L explain; null data and a seeded defect,BTM-01 to BTM-04; BTM-06; BTN-01 to BTN-06; BTD-01; PLE-01 to PLE-03
+V Ongoing model monitoring,V.2 Ongoing monitoring,Traffic light on the last 250 days; comparison gate on every run,BTM-05; BTN-05; mrm compare
+V Conceptual soundness: assumptions and limits,V.1 Sensitivity analysis and stress,Correlation breakdown; curve; spread and vol shocks; stressed default dependence,STR-01; STR-02; stress_scenarios.csv; credit_stress_components.csv
+VI Governance and controls: documentation; issue tracking,VI Governance; policies and controls,Discrepancy register with evidence and suggested action,findings.json
+VII Vendor and other third-party products,V Validation of vendor and other third-party products,Not applicable: no vendor model is used,

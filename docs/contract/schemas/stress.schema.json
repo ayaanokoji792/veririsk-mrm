@@ -1,0 +1,227 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "veririsk.stress/1",
+ "title": "veririsk.stress/1",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "scenarios"
+ ],
+ "properties": {
+  "schema": {
+   "const": "veririsk.stress/1"
+  },
+  "scenarios": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "description",
+     "market",
+     "copula",
+     "class_corr"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+     },
+     "description": {
+      "type": "string"
+     },
+     "market": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "ois_add",
+       "spread_mult",
+       "spot_mult",
+       "vol_mult",
+       "bond_basis_add_bp"
+      ],
+      "properties": {
+       "ois_add": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 10,
+        "maxItems": 10
+       },
+       "spread_mult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "AAA",
+         "AA",
+         "A",
+         "BBB",
+         "BB",
+         "B",
+         "CCC"
+        ],
+        "properties": {
+         "AAA": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         "AA": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         "A": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         "BBB": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         "BB": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         "B": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         "CCC": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        }
+       },
+       "spot_mult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "AXL",
+         "BRN",
+         "CTO",
+         "DLX"
+        ],
+        "properties": {
+         "AXL": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         "BRN": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         "CTO": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         "DLX": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        }
+       },
+       "vol_mult": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "minItems": 4,
+        "maxItems": 4
+       },
+       "bond_basis_add_bp": {
+        "type": "number"
+       }
+      }
+     },
+     "copula": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "corr_lambda",
+       "rho_kappa",
+       "generator_up_mult",
+       "generator_down_mult",
+       "recovery_mult",
+       "p_1y",
+       "p_3m"
+      ],
+      "properties": {
+       "corr_lambda": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "rho_kappa": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "generator_up_mult": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "generator_down_mult": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "recovery_mult": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 1
+       },
+       "p_1y": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         },
+         "minItems": 8,
+         "maxItems": 8
+        },
+        "minItems": 8,
+        "maxItems": 8
+       },
+       "p_3m": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         },
+         "minItems": 8,
+         "maxItems": 8
+        },
+        "minItems": 8,
+        "maxItems": 8
+       }
+      }
+     },
+     "class_corr": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1
+       },
+       "minItems": 4,
+       "maxItems": 4
+      },
+      "minItems": 4,
+      "maxItems": 4
+     }
+    }
+   }
+  }
+ }
+}

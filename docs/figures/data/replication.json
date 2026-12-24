@@ -1,0 +1,171 @@
+{
+ "schema": "veririsk.replication/1",
+ "reference": "golden",
+ "files": [
+  {
+   "file": "positions.csv",
+   "method": "vectorised repricing; analytic DV01 and CS01 replaced by Richardson extrapolation",
+   "rows": 66,
+   "cells": 1254,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "worst_abs": 6.853224476799369e-07,
+   "share_of_tolerance": 0.004094538657787949,
+   "status": "PASS"
+  },
+  {
+   "file": "buckets.csv",
+   "method": "central differences",
+   "rows": 622,
+   "cells": 1866,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "worst_abs": 7.450580596923828e-09,
+   "share_of_tolerance": 7.419626293615835e-05,
+   "status": "PASS"
+  },
+  {
+   "file": "ladder.csv",
+   "method": "full revaluation",
+   "rows": 308,
+   "cells": 1540,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "worst_abs": 2.3096799850463867e-07,
+   "share_of_tolerance": 0.00010080607606112885,
+   "status": "PASS"
+  },
+  {
+   "file": "market_risk.csv",
+   "method": "order statistics",
+   "rows": 16,
+   "cells": 112,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "worst_abs": 1.8440186977386475e-07,
+   "share_of_tolerance": 4.985016602516638e-05,
+   "status": "PASS"
+  },
+  {
+   "file": "scenarios.csv",
+   "method": "full revaluation of 500 overlapping historical shocks",
+   "rows": 2000,
+   "cells": 20000,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "worst_abs": 2.7567148208618164e-07,
+   "share_of_tolerance": 0.00024239266370646773,
+   "status": "PASS"
+  },
+  {
+   "file": "backtest.csv",
+   "method": "one million book revaluations",
+   "rows": 2000,
+   "cells": 14000,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "worst_abs": 3.5762786865234375e-07,
+   "share_of_tolerance": 0.00023959971373624004,
+   "status": "PASS"
+  },
+  {
+   "file": "explain.csv",
+   "method": "bucket Greeks at each day",
+   "rows": 250,
+   "cells": 3500,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "worst_abs": 2.5765039026737213e-06,
+   "share_of_tolerance": 0.00023587479565574706,
+   "status": "PASS"
+  },
+  {
+   "file": "stress_positions.csv",
+   "method": "full revaluation",
+   "rows": 132,
+   "cells": 528,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "worst_abs": 1.4901161193847656e-08,
+   "share_of_tolerance": 5.552888201074631e-06,
+   "status": "PASS"
+  },
+  {
+   "file": "class_corr_stress.csv",
+   "method": "Iman-Conover on rebuilt scenarios",
+   "rows": 8,
+   "cells": 32,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "worst_abs": 3.2223761081695557e-07,
+   "share_of_tolerance": 5.323891757208338e-05,
+   "status": "PASS"
+  },
+  {
+   "file": "credit.csv",
+   "method": "path-by-path replication on the contract's random numbers",
+   "rows": 10,
+   "cells": 150,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "worst_abs": 8.069910109043121e-07,
+   "share_of_tolerance": 2.7318763387311283e-06,
+   "status": "PASS"
+  },
+  {
+   "file": "convergence.csv",
+   "method": "48 replications per method, rerun",
+   "rows": 768,
+   "cells": 8448,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "worst_abs": 2.5331974029541016e-07,
+   "share_of_tolerance": 1.09026069729296e-06,
+   "status": "PASS"
+  },
+  {
+   "file": "credit_contrib.csv",
+   "method": "same",
+   "rows": 56,
+   "cells": 168,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "worst_abs": 2.5704503059387207e-07,
+   "share_of_tolerance": 1.4913789131027058e-06,
+   "status": "PASS"
+  },
+  {
+   "file": "credit_hist.csv",
+   "method": "same",
+   "rows": 130,
+   "cells": 520,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "worst_abs": 0.0,
+   "share_of_tolerance": 0.0,
+   "status": "PASS"
+  },
+  {
+   "file": "pilot.csv",
+   "method": "same",
+   "rows": 2,
+   "cells": 16,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "worst_abs": 1.4901161193847656e-08,
+   "share_of_tolerance": 6.6384159622827234e-06,
+   "status": "PASS"
+  },
+  {
+   "file": "benchmark.csv",
+   "method": "same",
+   "rows": 3,
+   "cells": 24,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "worst_abs": 0.0,
+   "share_of_tolerance": 0.0,
+   "status": "PASS"
+  }
+ ]
+}

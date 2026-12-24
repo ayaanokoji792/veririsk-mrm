@@ -1,0 +1,107 @@
+{
+ "schema": "veririsk.config/1",
+ "run_id": "base",
+ "seed": 20261224,
+ "market_risk": {
+  "window": 500,
+  "horizons_days": [
+   1,
+   10
+  ],
+  "var_alpha_bp": 9900,
+  "es_alpha_bp": 9750,
+  "capital_book": "trading"
+ },
+ "greeks": {
+  "spot_rel": 0.01,
+  "vol_abs": 0.01,
+  "rate_abs": 0.0001,
+  "spread_abs": 0.0001,
+  "convexity_abs": 0.001
+ },
+ "backtest": {
+  "days": 1000,
+  "zone_days": 250,
+  "explain_days": 250,
+  "cc_simulations": 19999
+ },
+ "credit": {
+  "alpha_bp": 9990,
+  "sigma_r": 0.5,
+  "rho_r": 0.3,
+  "defensive": 0.125,
+  "n_naive": 524288,
+  "n_is": 131072,
+  "n_pilot": 16384,
+  "ec": {
+   "steps": 1,
+   "matrix": "p_1y",
+   "books": [
+    "trading",
+    "banking"
+   ]
+  },
+  "irc": {
+   "steps": 4,
+   "matrix": "p_3m",
+   "books": [
+    "trading"
+   ]
+  }
+ },
+ "convergence": {
+  "n": [
+   4096,
+   8192,
+   16384,
+   32768
+  ],
+  "replications": 48
+ },
+ "ladder": {
+  "spot_pct": [
+   -30,
+   -25,
+   -20,
+   -15,
+   -10,
+   -5,
+   0,
+   5,
+   10,
+   15,
+   20,
+   25,
+   30
+  ],
+  "vol_mult": [
+   0.6,
+   0.8,
+   1.0,
+   1.25,
+   1.5,
+   2.0,
+   2.5
+  ],
+  "rate_bp": [
+   -200,
+   -150,
+   -100,
+   -50,
+   0,
+   50,
+   100,
+   150,
+   200
+  ],
+  "spread_mult": [
+   0.5,
+   0.75,
+   1.0,
+   1.5,
+   2.0,
+   3.0,
+   4.0
+  ]
+ }
+}

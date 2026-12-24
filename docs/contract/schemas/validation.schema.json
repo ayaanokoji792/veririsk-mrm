@@ -1,0 +1,122 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "veririsk.validation/1",
+ "title": "veririsk.validation/1",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "run_id",
+  "tests",
+  "summary"
+ ],
+ "properties": {
+  "schema": {
+   "const": "veririsk.validation/1"
+  },
+  "run_id": {
+   "type": "string"
+  },
+  "tests": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "model",
+     "component",
+     "kind",
+     "title",
+     "value",
+     "op",
+     "threshold",
+     "p_value",
+     "status",
+     "note"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}-\\d{2}$"
+     },
+     "model": {
+      "enum": [
+       "pricing",
+       "greeks",
+       "market_risk",
+       "credit_risk",
+       "calibration"
+      ]
+     },
+     "component": {
+      "enum": [
+       "conceptual_soundness",
+       "outcomes_analysis",
+       "ongoing_monitoring"
+      ]
+     },
+     "kind": {
+      "enum": [
+       "integrity",
+       "finding",
+       "info"
+      ]
+     },
+     "title": {
+      "type": "string"
+     },
+     "value": {
+      "type": "number"
+     },
+     "op": {
+      "enum": [
+       "<=",
+       ">=",
+       "none"
+      ]
+     },
+     "threshold": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "p_value": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "status": {
+      "enum": [
+       "PASS",
+       "FAIL",
+       "INFO"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "summary": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "integrity_failed",
+    "findings"
+   ],
+   "properties": {
+    "integrity_failed": {
+     "type": "integer"
+    },
+    "findings": {
+     "type": "integer"
+    }
+   }
+  }
+ }
+}
